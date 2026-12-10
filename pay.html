@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Fountain Gate Montessori &amp; High School, Jalingo, Taraba State. See school fees, how to pay, submit proof of payment, and contact the school."><meta property="og:title" content="Fountain Gate Montessori &amp; High School, Jalingo"><meta property="og:description" content="Fountain Gate Montessori &amp; High School, Jalingo, Taraba State. See school fees, how to pay, submit proof of payment, and contact the school."><meta property="og:type" content="website"><meta name="theme-color" content="#0d1a33"><title>Pay | Fountain Gate</title><link rel="icon" type="image/png" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><link rel="stylesheet" href="style.css"></head><body data-page="pay.html"><header id="site-header"></header><main><h1>Pay &amp; submit proof of payment</h1>
+<section><h2>1. How to pay</h2><ol id="steps"></ol><div class="box" id="bank"></div><div id="online"></div></section>
+<section><h2>2. Submit your proof</h2><div class="notice"><strong>Important:</strong> submitting proof of payment does <em>not</em> mean the school has confirmed your payment. The school will review it and contact you.</div>
+<p class="privacy"><strong>Your privacy:</strong> the details and receipt you send here (the child's name and class, your name and phone number, and the payment evidence) are used only to check and record school payments, and are sent to the school's email for authorized school staff. We never ask for card numbers, PINs or passwords.</p>
+<div id="msg" tabindex="-1" role="status"></div>
+<form id="proof-form" enctype="multipart/form-data">
+<label><span>Child's full name</span><input name="student" required maxlength="100"></label>
+<label><span>Class</span><input name="klass" required maxlength="60"></label>
+<label><span>Parent/guardian name</span><input name="parent" required maxlength="100"></label>
+<label><span>Phone or email for reply</span><input name="contact" required maxlength="120"></label>
+<label><span>What was paid for</span><select name="item" id="item" required></select></label>
+<label>Amount paid<span class="amt"><select name="currency" id="currency" aria-label="Currency"></select><input name="amount" required maxlength="30" inputmode="decimal" placeholder="e.g. 50000" aria-label="Amount"></span></label>
+<label><span>Date paid</span><input type="date" name="paidOn" required></label>
+<label><span>Transaction reference (if you have one)</span><input name="txref" maxlength="80" placeholder="e.g. 2412081234567890"></label>
+<details class="help"><summary>What is a transaction reference?</summary><p>It is the code your bank or payment app gives you after you pay. It may be called <em>transaction ID</em>, <em>reference number</em>, <em>session ID</em> or <em>payment ID</em>. You can find it on your receipt, in the bank SMS or email, or in the transaction details inside your banking app. Copy it exactly as written. It helps the school match your payment. If you cannot find one, just upload your receipt photo instead.</p></details>
+<label class="filebox"><span>Receipt photo or screenshot <small>(JPG, PNG or PDF, max 5 MB)</small></span><input type="file" name="proof" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf"></label>
+<p class="hp" aria-hidden="true"><label><span>Leave empty</span><input name="website" tabindex="-1" autocomplete="off"></label></p>
+<small>Provide a receipt file, a transaction reference, or both.</small>
+<button type="submit">Submit proof for review</button></form></section></main><footer id="site-footer"></footer><script src="config.js"></script><script src="app.js"></script></body></html>
