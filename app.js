@@ -43,29 +43,25 @@
   $('#item').innerHTML = S.payFor.map(function (f) { return '<option>' + esc(f) + '</option>'; }).join('');
   $('#currency').innerHTML = S.currencies.map(function (c) { return '<option value="' + esc(c.symbol) + '"' + (c.symbol === S.currency ? ' selected' : '') + '>' + esc(c.label) + '</option>'; }).join('');
 
-  var ALLOWED = { 'image/jpeg': 1, 'image/png': 1, 'application/pdf': 1 }, EXT = /\.(jpe?g|png|pdf)$/i, msg = $('#msg');
+  var msg = $('#msg');
   var show = function (html, cls) { msg.className = cls; msg.innerHTML = html; msg.focus(); };
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form.website.value) return;                       // bot trap
-    var f = form.proof.files[0], tx = form.txref.value.trim();
-    if (!f && !tx) return show('Please upload a receipt or enter a transaction reference.', 'err');
-    if (f) {
-      if (!(ALLOWED[f.type] && EXT.test(f.name))) return show('Only JPG, PNG or PDF files are accepted.', 'err');
-      if (f.size > S.maxFileMB * 1048576) return show('That file is too large. The limit is ' + S.maxFileMB + ' MB.', 'err');
-    }
+    var tx = form.txref.value.trim();
     var ref = 'FG-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(16).slice(2, 8).toUpperCase();
     var d = new FormData(form); d.delete('website'); d.append('reference', ref); d.append('_subject', 'Payment proof ' + ref + ': ' + form.student.value + ' (' + form.klass.value + ')');
     if (S.formAccessKey) d.append('access_key', S.formAccessKey);
     var text = 'Payment proof ' + ref + '\nChild: ' + form.student.value + '\nClass: ' + form.klass.value + '\nParent: ' + form.parent.value + '\nFor: ' + form.item.value + '\nAmount: ' + form.currency.value + ' ' + form.amount.value + '\nDate paid: ' + form.paidOn.value + '\nTransaction ref: ' + (tx || 'none');
     var wa = S.whatsapp ? '<p><a class="btn alt" href="https://wa.me/' + esc(S.whatsapp) + '?text=' + encodeURIComponent(text) + '">Also send on WhatsApp</a></p>' : '';
+    var waRcpt = S.whatsapp ? '<p><a class="btn alt" href="https://wa.me/' + esc(S.whatsapp) + '?text=' + encodeURIComponent('Receipt for payment ' + ref + '\nChild: ' + form.student.value + '\nClass: ' + form.klass.value + '\n(I am attaching my receipt photo)') + '">Send receipt photo on WhatsApp</a></p>' : '<p>Please send your receipt photo to the school.</p>';
     if (!S.formEndpoint) return show('This form is not connected yet. Please send your proof by WhatsApp instead.' + wa, 'err');
     var b = form.querySelector('button'); b.disabled = true; b.textContent = 'Sending...';
     fetch(S.formEndpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } }).then(function (res) {
       if (!res.ok) return res.json().catch(function () { return {}; }).then(function (j) { var m = (j.errors && j.errors.map(function (e) { return e.message; }).join('; ')) || j.error || ''; var e = new Error(m || ('status ' + res.status)); e.detail = (m ? m + ' ' : '') + '(code ' + res.status + ')'; throw e; });
       form.reset(); form.hidden = true;
-      show('<h2>Proof of payment received for review</h2><p>Your reference number:</p><p class="ref">' + ref + '</p><p>Keep this number and quote it if you contact the school.</p>' + wa, 'ok');
+      show('<h2>Details received. One more step</h2><p>Your reference number:</p><p class="ref">' + ref + '</p><p><strong>Now send a photo of your receipt to the school on WhatsApp</strong> and quote this number. Your payment will not be reviewed until the school receives the receipt, and it is not confirmed until the school tells you.</p>' + waRcpt, 'ok');
     }).catch(function (err) {
       show('Sorry, it could not be sent. Check your connection and try again, or send it by WhatsApp.' + (err && err.detail ? '<br><small>Reason from the form service: ' + esc(err.detail) + '</small>' : '') + wa, 'err');
     }).then(function () { b.disabled = false; b.textContent = 'Submit proof for review'; });

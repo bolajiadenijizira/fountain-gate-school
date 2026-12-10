@@ -603,7 +603,7 @@ window.SCHOOL = {
     instructions: [
       'Before paying, please confirm that the account name shown on your bank app is the name of the school. Do not pay if the name does not match.',
       'Pay into one of the school accounts below. When paying, write the student\'s name and class as the payment reference or narration.',
-      'After paying, submit the following on this page: the student\'s name, class, date of payment, your phone number, the amount paid, and your evidence of payment (receipt photo or transaction reference).',
+      'After paying, submit the following on this page: the student\'s name, class, date of payment, your phone number, the amount paid, and your transaction reference. Then send a photo of your receipt to the school on WhatsApp.',
       'Keep your receipt until the school contacts you.',
       'If you have any questions about fees or payment, please contact the school (phone and WhatsApp are at the bottom of every page).'
     ],
