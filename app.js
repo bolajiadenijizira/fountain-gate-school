@@ -63,11 +63,11 @@
     if (!S.formEndpoint) return show('This form is not connected yet. Please send your proof by WhatsApp instead.' + wa, 'err');
     var b = form.querySelector('button'); b.disabled = true; b.textContent = 'Sending...';
     fetch(S.formEndpoint, { method: 'POST', body: d, headers: { Accept: 'application/json' } }).then(function (res) {
-      if (!res.ok) throw new Error('bad status');
+      if (!res.ok) return res.json().catch(function () { return {}; }).then(function (j) { var m = (j.errors && j.errors.map(function (e) { return e.message; }).join('; ')) || j.error || ''; var e = new Error(m || ('status ' + res.status)); e.detail = (m ? m + ' ' : '') + '(code ' + res.status + ')'; throw e; });
       form.reset(); form.hidden = true;
       show('<h2>Proof of payment received for review</h2><p>Your reference number:</p><p class="ref">' + ref + '</p><p>Keep this number and quote it if you contact the school.</p>' + wa, 'ok');
-    }).catch(function () {
-      show('Sorry, it could not be sent. Check your connection and try again, or send it by WhatsApp.' + wa, 'err');
+    }).catch(function (err) {
+      show('Sorry, it could not be sent. Check your connection and try again, or send it by WhatsApp.' + (err && err.detail ? '<br><small>Reason from the form service: ' + esc(err.detail) + '</small>' : '') + wa, 'err');
     }).then(function () { b.disabled = false; b.textContent = 'Submit proof for review'; });
   });
 })();
