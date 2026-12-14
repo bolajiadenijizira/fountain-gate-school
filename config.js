@@ -607,6 +607,13 @@ window.SCHOOL = {
       'Keep your receipt until the school contacts you.',
       'If you have any questions about fees or payment, please contact the school (phone and WhatsApp are at the bottom of every page).'
     ],
+    instructionsHa: [
+      'Kafin ka biya, tabbatar cewa sunan asusun da ke bayyana a manhajar bankinka sunan makarantar ne. Kada ka biya idan sunan bai yi daidai ba.',
+      'Ka biya a ɗaya daga cikin asusun makarantar da ke ƙasa. Lokacin da kake biya, ka rubuta sunan ɗalibi da ajinsa a wurin bayanin biyan kuɗi (reference ko narration).',
+      'Bayan ka biya, ka cika waɗannan bayanai a wannan shafin: sunan ɗalibi, aji, ranar biyan kuɗi, lambar wayarka, adadin kuɗin da ka biya, da lambar shaidar biyan kuɗi (transaction reference). Sannan ka aika wa makarantar hoton rasit ɗinka ta WhatsApp.',
+      'Ka ajiye rasit ɗinka har sai makarantar ta tuntuɓe ka.',
+      'Idan kana da wata tambaya game da kuɗin makaranta ko biyan kuɗi, da fatan za ka tuntuɓi makarantar (lambar waya da WhatsApp suna ƙasan kowane shafi).'
+    ],
     accountGroups: [   // check these carefully before publishing
       { title: 'School accounts', lines: ['Account name: Fountain Gate High School (High School) / Fountain Montessori/High School (Primary)', 'First Bank: 2042164779 (school fees)', 'First Bank: 2042164913 (books and uniform)', 'UBA: 1019938898'] }
     ],

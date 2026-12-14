@@ -37,7 +37,14 @@
   var form = $('#proof-form');
   if (!form) return;
   var P = S.payment;
-  $('#steps').innerHTML = P.instructions.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
+  var drawSteps = function (l) {
+    var list = l === 'ha' && P.instructionsHa ? P.instructionsHa : P.instructions, st = $('#steps');
+    st.lang = l === 'ha' ? 'ha' : 'en';
+    st.innerHTML = list.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('');
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.l === l); });
+  };
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { drawSteps(b.dataset.l); }); });
+  drawSteps('en');
   $('#bank').innerHTML = P.accountGroups.map(function (g) { return '<h3>' + esc(g.title) + '</h3><p>' + g.lines.map(esc).join('<br>') + '</p>'; }).join('');
   if (P.onlineUrl) $('#online').innerHTML = '<p>Or pay online through ' + esc(P.onlineProvider) + '. Card details are entered only on the provider\'s page, never on this site.</p><p><a class="btn alt" rel="noopener" href="' + esc(P.onlineUrl) + '">Pay online</a></p>';
   $('#item').innerHTML = S.payFor.map(function (f) { return '<option>' + esc(f) + '</option>'; }).join('');

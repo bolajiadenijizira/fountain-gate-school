@@ -96,3 +96,7 @@ footer .copy{margin-top:18px;font-size:.85rem;opacity:.8}
 .pick{max-width:320px;margin:10px 0 16px}caption{text-align:left;font:700 1.1rem system-ui,sans-serif;padding:8px 0;color:var(--p)}
 tfoot th{background:#e8ecf5}
 .privacy{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-family:system-ui,sans-serif;font-size:.92rem}
+
+.lang{display:flex;gap:8px;margin:0 0 12px}
+.lang button{background:#fff;color:var(--p);border:2px solid var(--p);padding:8px 16px}
+.lang button[aria-pressed=true]{background:var(--p);color:#fff}
